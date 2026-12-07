@@ -75,7 +75,13 @@ Pushing to `main` triggers the Vercel redeploy automatically — nothing else ne
 - **Facebook only serves ~the latest 100 posts** of the group. Both feed-scroll AND search
   dead-end around chapter 771, so the FB crawler can't reach 1–770. Those were backfilled
   from `khotruyenchu.fun` via `crawl-khotruyenchu.mjs` (re-run it to fill any future gaps).
-- **Current coverage:** chapters **1–875** (only gap: 726, which the source also lacks).
+- **Current coverage:** chapters **1–1028** (2026-12-07). The only gap is 726, and it is not a missing chapter.
+- **No chapter 726 exists (confirmed 2026-12-07, do not search again).** The numbering skips 726; no text is lost.
+  Our 727 "Ngôn Xuất Pháp Tùy" is Chinese 第726章 言出法随 (QQ阅读 ToC); Qidian also labels it 第七二七章.
+  The story runs straight from the end of 725 into 727. From 727 on, our numbers are Chinese + 1.
+  Keep this numbering: the FB group and Vietnamese sites use it, and renumbering breaks crawler matching.
+- **khotruyenchu labels chapter 1010 as "chapter 0".** `crawl-khotruyenchu.mjs` then adds a duplicate
+  entry with `num: 0`. Delete it from `data/chapters.json` after a backfill.
 - **FB session expires** after a few weeks → `crawl.mjs` logs a "login wall" and finds nothing →
   re-run `node login.mjs`. Crawl log: `crawler/.secrets/crawl.log`.
 - **Reading progress is per-browser** (`localStorage` keys `tc_*`) — not synced across devices.
